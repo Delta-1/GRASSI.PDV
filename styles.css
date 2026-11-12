@@ -790,3 +790,32 @@ html body .metric span,html body .detail-grid span,html body label{font-size:15p
 .reference-receipt .receipt-business-contact{display:flex;flex-wrap:wrap;gap:2px 14px}
 .reference-receipt .reference-receipt-number>b{font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .reference-receipt .reference-receipt-number>span{font-size:12px;line-height:1.25}
+
+/* Paper size is shared by every print entry point. Page margins repeat on each sheet. */
+.print-paper-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 18px;background:var(--surface);color:var(--text);font-size:14px}
+.print-paper-picker select{padding:8px;font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px}
+.print-paper-picker small{color:var(--muted)}
+.document-sheet.format-letter{width:215.9mm!important;min-height:279.4mm!important}
+.document-sheet.format-letter-landscape{width:279.4mm!important;min-height:215.9mm!important}
+.document-sheet.format-legal{width:215.9mm!important;min-height:355.6mm!important}
+.document-sheet.format-legal-landscape{width:355.6mm!important;min-height:215.9mm!important}
+.document-sheet.format-landscape{width:297mm!important;min-height:210mm!important}
+.document-sheet.format-thermal80{width:80mm!important}
+.document-sheet.format-thermal58{width:58mm!important}
+.document-sheet.format-label{width:70mm!important;min-height:38mm!important}
+@page{size:Letter portrait;margin:8mm}
+@media print{
+ html,body{height:auto!important;min-height:0!important;overflow:visible!important}
+ html body #layer,html body #layerContent,html body #layer .layer-card,html body #layer .layer-body,html body #layer .document-editor,html body #layer .document-preview,html body #layer .cash-close-report,html body #layer .sale-complete-document-preview{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;contain:none!important}
+ html body #layer .print-paper-picker{display:none!important}
+ html body:is(.printing-document,.printing-cash-closing,.printing-sale-document) #layer .document-sheet{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;box-shadow:none!important;overflow:visible!important;break-after:auto!important;page-break-after:auto!important;break-inside:auto!important;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html body #layer .document-table-wrap,html body #layer .reference-section,html body #layer .document-sheet table,html body #layer .document-sheet tbody{overflow:visible!important;height:auto!important;max-height:none!important;break-inside:auto!important;page-break-inside:auto!important}
+ html body #layer .document-sheet table{width:100%!important;table-layout:fixed}
+ html body #layer .document-sheet thead{display:table-header-group!important}
+ html body #layer .document-sheet tfoot{display:table-row-group!important;break-inside:avoid;page-break-inside:avoid}
+ html body #layer .document-sheet tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ html body #layer .document-sheet th,html body #layer .document-sheet td{white-space:normal!important;overflow-wrap:anywhere;word-break:normal}
+ html body #layer .document-sheet>header,html body #layer .document-title,html body #layer .reference-cash-meta,html body #layer .reference-financial-grid,html body #layer .document-kpis,html body #layer .reference-signature-row,html body #layer .reference-order-signature,html body #layer .document-signatures,html body #layer .document-summary,html body #layer .document-sheet>footer{break-inside:avoid;page-break-inside:avoid}
+ html body #layer .reference-section>h2{break-after:avoid;page-break-after:avoid}
+ html body #layer .document-sheet>footer{margin-top:16px}
+}

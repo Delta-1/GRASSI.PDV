@@ -12,6 +12,7 @@ const files = [
   'backend.js',
   'app.js',
   'document-studio.js',
+  'print-layout.js',
   'import-wizard.js',
   'pdv-experience.js',
   'native-shell.js',

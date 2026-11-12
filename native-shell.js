@@ -14,6 +14,7 @@
   if (capacitor?.isNativePlatform?.() && printerPlugin?.printWebView) {
     globalThis.print = async () => {
       try {
+        globalThis.dispatchEvent(new Event('beforeprint'));
         await printerPlugin.printWebView({ name: document.title || 'GRASSI PDV ERP' });
       } finally {
         globalThis.dispatchEvent(new Event('afterprint'));

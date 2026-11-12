@@ -1,6 +1,6 @@
 (()=>{
 const studio={category:'Todos',context:{}};
-const formats={a4:'A4 vertical',landscape:'A4 horizontal',thermal80:'Térmico 80 mm',thermal58:'Térmico 58 mm',label:'Etiqueta'};
+const formats=Object.fromEntries(Object.entries(GrassiPrint.papers).map(([id,paper])=>[id,paper.label]));
 const styles={official:'Oficial tabular'};
 const fieldSets={
  sales:[['number','Número'],['date','Fecha'],['time','Hora'],['client','Cliente'],['seller','Vendedor'],['payment','Pago'],['kind','Tipo'],['items','Ítems'],['subtotal','Subtotal'],['discount','Descuento'],['total','Total']],
@@ -66,7 +66,7 @@ const modelData=[
  ['cfop','Documentos por CFOP','Fiscal','fiscal',['a4','landscape'],['date','number','model','cfop','status','total'],'receipt'],
  ['sales-tax','Ventas por tributación','Fiscal','fiscal',['a4','landscape'],['date','number','model','cfop','client','total'],'chart']
 ];
-const models=modelData.map(([id,title,category,source,allowedFormats,defaultFields,icon,contextType=''])=>({id,title,category,source,allowedFormats,defaultFields,icon,contextType}));
+const models=modelData.map(([id,title,category,source,allowedFormats,defaultFields,icon,contextType=''])=>({id,title,category,source,allowedFormats:allowedFormats.some(id=>['a4','landscape'].includes(id))?[...GrassiPrint.sheetFormats,...allowedFormats.filter(id=>!['a4','landscape'].includes(id))]:allowedFormats,defaultFields,icon,contextType}));
 const modelById=id=>models.find(model=>model.id===id);
 const ensureSettings=()=>state.settings.documentTemplates||(state.settings.documentTemplates={});
 const ensureGenerated=()=>state.generatedDocuments||(state.generatedDocuments=[]);
