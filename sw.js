@@ -1,7 +1,7 @@
-const CACHE = 'grassi-shell-v61';
+const CACHE = 'grassi-shell-v62';
 const CORE = [
   './', './index.html', './pdv.html', './styles.css?v=48', './config.js?v=17',
-  './backend.js?v=36', './app.js?v=52', './document-studio.js?v=43', './print-layout.js?v=1', './pwa.js?v=17', './import-wizard.js?v=18', './pdv-experience.js?v=28', './native-shell.js?v=3', './manifest.webmanifest',
+  './backend.js?v=37', './app.js?v=53', './document-studio.js?v=43', './print-layout.js?v=1', './pwa.js?v=17', './import-wizard.js?v=18', './pdv-experience.js?v=28', './native-shell.js?v=3', './manifest.webmanifest',
   './assets/grassi-logo.png', './assets/grassi-symbol.png', './assets/training-product.svg', './assets/icon-192.png',
   './assets/icon-512.png', './assets/icon-maskable-192.png', './assets/icon-maskable-512.png',
   './assets/apple-touch-icon.png', './assets/favicon.ico'
